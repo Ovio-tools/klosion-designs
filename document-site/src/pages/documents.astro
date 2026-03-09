@@ -1,0 +1,370 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategorySection from '../components/CategorySection.astro';
+import documentsData from '../data/documents.json';
+
+const categories = documentsData.categories;
+const totalDocuments = categories.reduce((sum, cat) => sum + cat.documents.length, 0);
+---
+
+<BaseLayout
+  title="Documents"
+  description={`Browse all ${totalDocuments} documents in our library — contracts, guides, and forms available as PDF downloads or readable online.`}
+  canonicalPath="/documents"
+>
+  <section class="section">
+    <div class="container">
+      <!-- Page header -->
+      <header class="page-header">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol role="list">
+              <li><a href="/">Home</a></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">Documents</li>
+            </ol>
+          </nav>
+          <h1 class="page-title">Document Library</h1>
+          <p class="page-subtitle">
+            {totalDocuments} document{totalDocuments !== 1 ? 's' : ''} across {categories.length} categories.
+            Download as PDF or read directly in your browser.
+          </p>
+        </div>
+      </header>
+
+      <!-- Search + Filter bar -->
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <label for="doc-search" class="visually-hidden">Search documents</label>
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="search"
+            id="doc-search"
+            class="search-input"
+            placeholder="Search documents..."
+            aria-label="Search documents by title"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="category-tabs" role="tablist" aria-label="Filter by category">
+          <button
+            class="tab-btn is-active"
+            data-category="all"
+            role="tab"
+            aria-selected="true"
+            aria-controls="doc-listings"
+          >
+            All
+          </button>
+          {categories.map(cat => (
+            <button
+              class="tab-btn"
+              data-category={cat.slug}
+              role="tab"
+              aria-selected="false"
+              aria-controls="doc-listings"
+            >
+              {cat.name}
+              <span class="tab-count">{cat.documents.length}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Document listings -->
+      <div id="doc-listings">
+        {categories.map(cat => (
+          <CategorySection
+            name={cat.name}
+            slug={cat.slug}
+            documents={cat.documents}
+          />
+        ))}
+
+        <!-- No results message (hidden by default) -->
+        <div class="no-results" id="no-results" aria-live="polite" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <p>No documents found matching "<span id="search-term"></span>".</p>
+          <button class="btn btn-secondary btn-sm" id="clear-search">Clear search</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: var(--space-3xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    list-style: none;
+    padding: 0;
+    margin-bottom: var(--space-md);
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-accent);
+  }
+
+  .page-title {
+    margin-bottom: var(--space-md);
+  }
+
+  .page-subtitle {
+    color: var(--color-text-muted);
+    font-size: 1.0625rem;
+    margin-bottom: 0;
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: var(--space-3xl);
+  }
+
+  @media (min-width: 640px) {
+    .filter-bar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Search */
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 360px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.625rem 0.75rem 0.625rem 2.375rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--color-text);
+    min-height: 44px;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    appearance: none;
+  }
+
+  .search-input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12);
+  }
+
+  /* Tabs */
+  .category-tabs {
+    display: flex;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    min-height: 44px;
+    transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .tab-btn:hover {
+    color: var(--color-text);
+    border-color: var(--color-accent);
+  }
+
+  .tab-btn.is-active {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: white;
+  }
+
+  .tab-btn.is-active .tab-count {
+    background-color: rgba(255,255,255,0.25);
+    color: white;
+  }
+
+  .tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.3em;
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: var(--space-4xl) var(--space-lg);
+    color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .no-results[hidden] {
+    display: none;
+  }
+
+  .no-results svg {
+    opacity: 0.3;
+  }
+
+  .no-results p {
+    font-size: 1.0625rem;
+    margin-bottom: 0;
+  }
+
+  /* Visually hidden (for label accessibility) */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+</style>
+
+<script>
+  const searchInput = document.getElementById('doc-search') as HTMLInputElement;
+  const noResults = document.getElementById('no-results') as HTMLDivElement;
+  const searchTermSpan = document.getElementById('search-term') as HTMLSpanElement;
+  const clearBtn = document.getElementById('clear-search') as HTMLButtonElement;
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
+  const categorySections = document.querySelectorAll<HTMLElement>('.category-section');
+  const docCards = document.querySelectorAll<HTMLElement>('.doc-card');
+
+  let activeCategory = 'all';
+  let searchQuery = '';
+
+  function filterDocuments() {
+    let visibleCardCount = 0;
+
+    categorySections.forEach(section => {
+      const sectionSlug = section.dataset.category || '';
+      const showSection = activeCategory === 'all' || activeCategory === sectionSlug;
+
+      if (!showSection) {
+        section.hidden = true;
+        return;
+      }
+
+      // Filter cards within section
+      const cards = section.querySelectorAll<HTMLElement>('.doc-card');
+      let sectionVisible = 0;
+
+      cards.forEach(card => {
+        const titleEl = card.querySelector('.doc-card__title');
+        const descEl = card.querySelector('.doc-card__description');
+        const titleText = titleEl?.textContent?.toLowerCase() || '';
+        const descText = descEl?.textContent?.toLowerCase() || '';
+        const matchesSearch = !searchQuery || titleText.includes(searchQuery) || descText.includes(searchQuery);
+
+        card.hidden = !matchesSearch;
+        if (matchesSearch) {
+          sectionVisible++;
+          visibleCardCount++;
+        }
+      });
+
+      // Hide section if no cards are visible
+      section.hidden = sectionVisible === 0;
+    });
+
+    // Show/hide no results
+    if (noResults) {
+      noResults.hidden = visibleCardCount > 0 || !searchQuery;
+      if (searchTermSpan) searchTermSpan.textContent = searchQuery;
+    }
+  }
+
+  // Search
+  searchInput?.addEventListener('input', () => {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    filterDocuments();
+  });
+
+  // Clear search
+  clearBtn?.addEventListener('click', () => {
+    if (searchInput) {
+      searchInput.value = '';
+      searchQuery = '';
+      filterDocuments();
+      searchInput.focus();
+    }
+  });
+
+  // Category tabs
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.category || 'all';
+
+      tabBtns.forEach(b => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+
+      filterDocuments();
+    });
+  });
+</script>

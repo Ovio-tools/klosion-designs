@@ -1,0 +1,265 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/documents', label: 'Documents' },
+  { href: '#merch', label: 'Merch' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- Logo / Site Name -->
+    <a href="/" class="site-logo" aria-label="[Site Name] — home">
+      <span class="logo-mark" aria-hidden="true">&#9632;</span>
+      <span class="logo-text">[Site Name]</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="nav-desktop" aria-label="Main navigation">
+      <ul role="list">
+        {navLinks.map(link => (
+          <li>
+            <a
+              href={link.href}
+              class={`nav-link ${currentPath === link.href ? 'is-active' : ''}`}
+              aria-current={currentPath === link.href ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Mobile: Hamburger (CSS-only checkbox hack) -->
+    <label class="hamburger-label" for="nav-toggle" aria-label="Toggle navigation menu">
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+    </label>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true" />
+
+    <nav class="nav-mobile" aria-label="Mobile navigation">
+      <ul role="list">
+        {navLinks.map(link => (
+          <li>
+            <a
+              href={link.href}
+              class={`nav-link ${currentPath === link.href ? 'is-active' : ''}`}
+              aria-current={currentPath === link.href ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--header-height);
+    background-color: rgba(247, 244, 239, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+  }
+
+  /* Logo */
+  .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+    transition: opacity var(--transition-fast);
+  }
+
+  .site-logo:hover {
+    opacity: 0.8;
+    color: var(--color-text);
+    text-decoration-color: transparent;
+  }
+
+  .logo-mark {
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    line-height: 1;
+    position: relative;
+    top: 1px;
+  }
+
+  /* Desktop Nav */
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-desktop ul {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    text-decoration: none;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0.75rem;
+    right: 0.75rem;
+    height: 1.5px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transition: transform var(--transition-base);
+    transform-origin: left;
+  }
+
+  .nav-link:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    text-decoration-color: transparent;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link.is-active {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  /* Hamburger toggle (mobile) */
+  .nav-toggle-input {
+    display: none;
+  }
+
+  .hamburger-label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0.625rem;
+    border-radius: var(--radius-sm);
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    align-items: center;
+    transition: background-color var(--transition-fast);
+  }
+
+  .hamburger-label:hover {
+    background-color: var(--color-surface);
+  }
+
+  .hamburger-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--color-text);
+    border-radius: 2px;
+    transition: transform var(--transition-base), opacity var(--transition-fast);
+  }
+
+  /* Animate hamburger to X when checked */
+  .nav-toggle-input:checked ~ .hamburger-label .hamburger-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-toggle-input:checked ~ .hamburger-label .hamburger-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle-input:checked ~ .hamburger-label .hamburger-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Mobile Nav drawer */
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-md) var(--content-padding) var(--space-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-mobile ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .nav-mobile .nav-link {
+    font-size: 1.0625rem;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .nav-mobile .nav-link::after {
+    display: none;
+  }
+
+  .nav-toggle-input:checked ~ .nav-mobile {
+    display: block;
+  }
+
+  /* Show desktop nav at 768px+ */
+  @media (min-width: 768px) {
+    .nav-desktop {
+      display: block;
+    }
+
+    .hamburger-label {
+      display: none;
+    }
+
+    .nav-mobile {
+      display: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+interface Props {
+  title: string;
+  filename: string;
+  description: string;
+  category: string;
+  categorySlug: string;
+  dateAdded: string;
+  hasHtmlVersion: boolean;
+  htmlSlug: string | null;
+}
+
+const {
+  title,
+  filename,
+  description,
+  category,
+  categorySlug,
+  dateAdded,
+  hasHtmlVersion,
+  htmlSlug,
+} = Astro.props;
+
+// Format date nicely: "January 15, 2025"
+const formattedDate = new Date(dateAdded + 'T00:00:00').toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const pdfPath = `/pdfs/${categorySlug}/${filename}`;
+---
+
+<article class="doc-card">
+  <div class="doc-card__header">
+    <span class="badge">{category}</span>
+    <time class="doc-card__date" datetime={dateAdded}>{formattedDate}</time>
+  </div>
+
+  <div class="doc-card__body">
+    <h3 class="doc-card__title">{title}</h3>
+    <p class="doc-card__description">{description}</p>
+  </div>
+
+  <div class="doc-card__actions">
+    <a
+      href={pdfPath}
+      class="btn btn-secondary btn-sm"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`View ${title} in browser`}
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+      View PDF
+    </a>
+
+    <a
+      href={pdfPath}
+      class="btn btn-secondary btn-sm"
+      download
+      aria-label={`Download ${title} as PDF`}
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download
+    </a>
+
+  </div>
+</article>
+
+<style>
+  .doc-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-base);
+  }
+
+  .doc-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+  }
+
+  .doc-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+
+  .doc-card__date {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    flex-shrink: 0;
+  }
+
+  .doc-card__body {
+    flex: 1;
+  }
+
+  .doc-card__title {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    font-weight: 500;
+    margin-bottom: var(--space-sm);
+    line-height: 1.3;
+  }
+
+  .doc-card__description {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .doc-card__actions {
+    display: flex;
+    gap: var(--space-lg);
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+</style>

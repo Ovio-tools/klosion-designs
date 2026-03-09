@@ -1,0 +1,402 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DocumentCard from '../components/DocumentCard.astro';
+import MerchBanner from '../components/MerchBanner.astro';
+import documentsData from '../data/documents.json';
+
+// Collect all documents across categories and take the 4 most recent
+const allDocs = documentsData.categories.flatMap(cat =>
+  cat.documents.map(doc => ({ ...doc, categoryName: cat.name, categorySlug: cat.slug }))
+);
+
+const featuredDocs = allDocs
+  .sort((a, b) => new Date(b.dateAdded).getTime() - new Date(a.dateAdded).getTime())
+  .slice(0, 4);
+---
+
+<BaseLayout
+  title="[Site Name]"
+  description="Browse and download contracts, guides, forms, and resources from [Site Name]. All documents available as PDF downloads or readable online."
+  canonicalPath="/"
+>
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <p class="hero-eyebrow animate-fade-up animate-delay-1">Welcome</p>
+        <h1 class="hero-heading animate-fade-up animate-delay-2">
+          [Site Name]<br />
+          <em>Document Library</em>
+        </h1>
+        <p class="hero-subtext animate-fade-up animate-delay-3">
+          A curated collection of contracts, guides, and forms — professionally
+          written, free to download, and available to read in your browser.
+        </p>
+        <div class="hero-actions animate-fade-up animate-delay-4">
+          <a href="/documents" class="btn btn-primary">
+            Browse All Documents
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#about" class="btn btn-secondary">
+            About This Site
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-graphic animate-fade-up animate-delay-5" aria-hidden="true">
+        <div class="hero-doc-stack">
+          <div class="stack-card stack-card--back"></div>
+          <div class="stack-card stack-card--mid"></div>
+          <div class="stack-card stack-card--front">
+            <div class="stack-card__lines">
+              <span></span><span></span><span></span>
+              <span class="short"></span>
+            </div>
+            <div class="stack-card__badge">PDF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative background -->
+    <div class="hero-bg" aria-hidden="true"></div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="section" id="about" aria-labelledby="about-heading">
+    <div class="container about-inner">
+      <div class="about-text">
+        <div class="section-heading">
+          <h2 id="about-heading">About This Library</h2>
+          <p>Who we are and why we built this resource.</p>
+        </div>
+
+        <p>
+          [Site Name] is a resource library maintained by <strong>[Your Name / Organization]</strong>.
+          We believe that access to well-drafted legal and operational documents shouldn't
+          require an expensive attorney or a subscription to a document service.
+        </p>
+        <p>
+          Every document in this library has been thoughtfully prepared and is available
+          free of charge. You'll find standard contracts, internal guides, and commonly
+          needed forms — all organized by category for easy browsing.
+        </p>
+        <p>
+          Documents are updated periodically to reflect current best practices. If you
+          spot an error or want to suggest a document we should add, don't hesitate to
+          reach out at <a href="mailto:contact@yourcompany.com">contact@yourcompany.com</a>.
+        </p>
+      </div>
+
+      <aside class="about-stats" aria-label="Library at a glance">
+        <h3 class="about-stats__heading">At a Glance</h3>
+        <ul class="stats-list" role="list">
+          {documentsData.categories.map(cat => (
+            <li class="stat-item">
+              <span class="stat-count">{cat.documents.length}</span>
+              <span class="stat-label">{cat.name}</span>
+            </li>
+          ))}
+          <li class="stat-item stat-item--total">
+            <span class="stat-count">{allDocs.length}</span>
+            <span class="stat-label">Total Documents</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ========== FEATURED DOCUMENTS ========== -->
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="featured-heading">Recently Added</h2>
+        <p>The latest documents added to the library.</p>
+      </div>
+
+      <div class="featured-grid">
+        {featuredDocs.map(doc => (
+          <DocumentCard
+            title={doc.title}
+            filename={doc.filename}
+            description={doc.description}
+            category={doc.categoryName}
+            categorySlug={doc.categorySlug}
+            dateAdded={doc.dateAdded}
+            hasHtmlVersion={doc.hasHtmlVersion}
+            htmlSlug={doc.htmlSlug}
+          />
+        ))}
+      </div>
+
+      <div class="section-cta">
+        <a href="/documents" class="btn btn-secondary">
+          View All Documents
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MERCH BANNER ========== -->
+  <MerchBanner />
+</BaseLayout>
+
+<style>
+  /* ========== HERO ========== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-4xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(180, 83, 9, 0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(180, 83, 9, 0.04) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3xl);
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .hero-inner {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-md);
+  }
+
+  .hero-heading {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero-heading em {
+    font-style: italic;
+    color: var(--color-accent);
+  }
+
+  .hero-subtext {
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.7;
+    max-width: 48ch;
+    margin-bottom: var(--space-xl);
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  /* Hero Graphic: stacked document illustration */
+  .hero-graphic {
+    display: none;
+    justify-content: center;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .hero-graphic {
+      display: flex;
+    }
+  }
+
+  .hero-doc-stack {
+    position: relative;
+    width: 200px;
+    height: 260px;
+  }
+
+  .stack-card {
+    position: absolute;
+    width: 160px;
+    height: 210px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .stack-card--back {
+    background-color: var(--color-border);
+    top: 30px;
+    left: 40px;
+    transform: rotate(6deg);
+  }
+
+  .stack-card--mid {
+    background-color: var(--color-surface);
+    top: 15px;
+    left: 20px;
+    transform: rotate(3deg);
+  }
+
+  .stack-card--front {
+    background-color: var(--color-white);
+    top: 0;
+    left: 0;
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .stack-card__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: var(--space-sm);
+  }
+
+  .stack-card__lines span {
+    display: block;
+    height: 2px;
+    background-color: var(--color-border);
+    border-radius: 1px;
+    width: 100%;
+  }
+
+  .stack-card__lines span.short {
+    width: 60%;
+  }
+
+  .stack-card__badge {
+    align-self: flex-end;
+    background-color: var(--color-accent);
+    color: white;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.2em 0.5em;
+    border-radius: 2px;
+    font-family: var(--font-body);
+  }
+
+  /* ========== ABOUT ========== */
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .about-inner {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+
+  .about-stats {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-lg));
+  }
+
+  .about-stats__heading {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+    font-family: var(--font-body);
+  }
+
+  .stats-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--color-border);
+    gap: var(--space-md);
+  }
+
+  .stat-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .stat-item--total {
+    margin-top: var(--space-sm);
+    padding-top: var(--space-lg);
+    border-top: 2px solid var(--color-border);
+    border-bottom: none;
+  }
+
+  .stat-count {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    text-align: right;
+  }
+
+  /* ========== FEATURED DOCS ========== */
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+  }
+
+  @media (min-width: 640px) {
+    .featured-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .featured-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .section-cta {
+    text-align: center;
+  }
+</style>

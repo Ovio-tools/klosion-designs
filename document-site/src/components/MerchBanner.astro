@@ -1,0 +1,100 @@
+---
+// TODO: Replace the href value below with your actual merch/store URL
+const MERCH_URL = '#'; // e.g., 'https://yourstore.com' or your Shopify/Etsy link
+---
+
+<section class="merch-banner" id="merch" aria-label="Merch and shop">
+  <div class="container merch-inner">
+    <div class="merch-content">
+      <p class="merch-eyebrow">Now Available</p>
+      <h2 class="merch-heading">Support Us — Shop the Collection</h2>
+      <p class="merch-description">
+        We have a small collection of branded goods available in our online store.
+        Every purchase helps us keep this resource library free and up to date.
+      </p>
+    </div>
+    <div class="merch-cta">
+      <a
+        href={MERCH_URL}
+        class="btn btn-primary"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit our merch store (opens in a new tab)"
+      >
+        Visit the Shop
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .merch-banner {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle decorative accent line */
+  .merch-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent) 0%, transparent 100%);
+  }
+
+  .merch-inner {
+    padding-block: var(--space-3xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    align-items: flex-start;
+  }
+
+  @media (min-width: 768px) {
+    .merch-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .merch-content {
+    max-width: 55ch;
+  }
+
+  .merch-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-sm);
+  }
+
+  .merch-heading {
+    font-size: clamp(1.375rem, 3vw, 1.875rem);
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .merch-description {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    margin-bottom: 0;
+    line-height: 1.65;
+  }
+
+  .merch-cta {
+    flex-shrink: 0;
+  }
+</style>

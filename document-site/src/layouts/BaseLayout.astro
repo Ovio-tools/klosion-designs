@@ -1,0 +1,366 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title,
+  description = 'Browse and download documents, guides, and resources from [Site Name].',
+  canonicalPath = '',
+} = Astro.props;
+
+const siteName = '[Site Name]';
+const siteUrl = 'https://[your-domain].com'; // Replace with actual domain
+const pageTitle = title === siteName ? siteName : `${title} | ${siteName}`;
+const canonicalUrl = `${siteUrl}${canonicalPath}`;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:site_name" content={siteName} />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+
+  <title>{pageTitle}</title>
+  <link rel="canonical" href={canonicalUrl} />
+
+  <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "[Site Name]",
+      "url": "https://[your-domain].com",
+      "logo": "https://[your-domain].com/images/logo.png",
+      "description": "Browse and download documents, guides, and resources from [Site Name].",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "[contact@yourcompany.com]"
+      }
+    }
+  </script>
+
+  <style is:global>
+    /* ============================================
+       CSS CUSTOM PROPERTIES
+    ============================================ */
+    :root {
+      /* Colors */
+      --color-bg:         #F7F4EF;
+      --color-surface:    #EFEBE4;
+      --color-border:     #D6CFC4;
+      --color-text:       #1C1917;
+      --color-text-muted: #6B6560;
+      --color-accent:     #B45309;
+      --color-accent-hover: #92400E;
+      --color-accent-light: #FEF3C7;
+      --color-white:      #FFFFFF;
+
+      /* Typography */
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+
+      /* Spacing */
+      --space-xs:  0.25rem;
+      --space-sm:  0.5rem;
+      --space-md:  1rem;
+      --space-lg:  1.5rem;
+      --space-xl:  2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 4rem;
+      --space-4xl: 6rem;
+
+      /* Layout */
+      --max-width:       1200px;
+      --header-height:   72px;
+      --content-padding: clamp(1rem, 5vw, 2rem);
+
+      /* Borders */
+      --radius-sm:  4px;
+      --radius-md:  8px;
+      --radius-lg:  12px;
+
+      /* Shadows */
+      --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.08);
+      --shadow-md: 0 4px 12px rgba(28, 25, 23, 0.10);
+      --shadow-lg: 0 8px 24px rgba(28, 25, 23, 0.12);
+
+      /* Transitions */
+      --transition-fast: 150ms ease;
+      --transition-base: 250ms ease;
+    }
+
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: clamp(0.9375rem, 1.5vw, 1rem);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+    }
+
+    a:hover {
+      color: var(--color-accent-hover);
+      text-decoration-color: currentColor;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      line-height: 1.2;
+      color: var(--color-text);
+    }
+
+    h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 600; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 500; }
+    h3 { font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 500; }
+
+    p { margin-bottom: var(--space-md); }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol { padding-left: var(--space-lg); }
+
+    main {
+      flex: 1;
+      padding-top: var(--header-height);
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: var(--content-padding);
+    }
+
+    .section {
+      padding-block: var(--space-4xl);
+    }
+
+    .section--sm {
+      padding-block: var(--space-2xl);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+      min-height: 44px;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: var(--color-white);
+      border-color: var(--color-accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+      border-color: var(--color-accent-hover);
+      color: var(--color-white);
+      box-shadow: var(--shadow-md);
+      text-decoration-color: transparent;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--color-accent);
+      border-color: var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-light);
+      color: var(--color-accent-hover);
+      text-decoration-color: transparent;
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      min-height: 36px;
+    }
+
+    /* Category badge */
+    .badge {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      background-color: var(--color-accent-light);
+      color: var(--color-accent-hover);
+      border-radius: 2px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Section heading */
+    .section-heading {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .section-heading h2 {
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-heading p {
+      color: var(--color-text-muted);
+      font-size: 1.0625rem;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin-block: var(--space-2xl);
+    }
+
+    /* Page fade-in animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .animate-delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .animate-delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .animate-delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .animate-delay-4 { animation-delay: 0.4s; opacity: 0; }
+    .animate-delay-5 { animation-delay: 0.5s; opacity: 0; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        opacity: 1 !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip to content -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <Header />
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <Footer />
+</body>
+</html>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-md);
+    z-index: 9999;
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    transition: top var(--transition-fast);
+  }
+
+  .skip-link:focus {
+    top: 0;
+    outline: 2px solid var(--color-white);
+    outline-offset: 2px;
+  }
+</style>

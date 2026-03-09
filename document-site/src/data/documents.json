@@ -1,0 +1,70 @@
+{
+  "categories": [
+    {
+      "name": "Contracts",
+      "slug": "contracts",
+      "documents": [
+        {
+          "title": "Standard Service Agreement",
+          "filename": "standard-service-agreement.pdf",
+          "description": "A general-purpose service agreement template covering scope of work, payment terms, and liability.",
+          "dateAdded": "2025-01-15",
+          "hasHtmlVersion": true,
+          "htmlSlug": "standard-service-agreement"
+        },
+        {
+          "title": "Non-Disclosure Agreement (NDA)",
+          "filename": "nda-template.pdf",
+          "description": "Mutual non-disclosure agreement template for protecting confidential business information.",
+          "dateAdded": "2025-02-01",
+          "hasHtmlVersion": false,
+          "htmlSlug": null
+        },
+        {
+          "title": "Independent Contractor Agreement",
+          "filename": "independent-contractor-agreement.pdf",
+          "description": "Sets out the terms of engagement for freelancers and independent contractors.",
+          "dateAdded": "2025-02-20",
+          "hasHtmlVersion": false,
+          "htmlSlug": null
+        }
+      ]
+    },
+    {
+      "name": "Guides",
+      "slug": "guides",
+      "documents": [
+        {
+          "title": "Employee Handbook",
+          "filename": "employee-handbook.pdf",
+          "description": "Comprehensive guide to company policies, culture, benefits, and expectations for all staff.",
+          "dateAdded": "2025-01-10",
+          "hasHtmlVersion": true,
+          "htmlSlug": "employee-handbook"
+        },
+        {
+          "title": "Onboarding Guide",
+          "filename": "onboarding-guide.pdf",
+          "description": "Step-by-step guide for new employees covering their first 30, 60, and 90 days.",
+          "dateAdded": "2025-03-05",
+          "hasHtmlVersion": true,
+          "htmlSlug": "onboarding-guide"
+        }
+      ]
+    },
+    {
+      "name": "Forms",
+      "slug": "forms",
+      "documents": [
+        {
+          "title": "Client Intake Form",
+          "filename": "client-intake-form.pdf",
+          "description": "Gather essential information from new clients before beginning a project or engagement.",
+          "dateAdded": "2025-01-28",
+          "hasHtmlVersion": false,
+          "htmlSlug": null
+        }
+      ]
+    }
+  ]
+}
