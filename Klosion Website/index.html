@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Klosion Designs crafts beautiful, fast, SEO-optimized websites that help businesses grow online. Expert web design and development agency.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Web Design Agency That Drives Growth | Klosion Designs">
+  <meta property="og:description" content="Klosion Designs crafts beautiful, fast, SEO-optimized websites that help businesses grow online.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klosiondesigns.com">
+  <meta property="og:image" content="https://klosiondesigns.com/og-image.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Web Design Agency That Drives Growth | Klosion Designs">
+  <meta name="twitter:description" content="Klosion Designs crafts beautiful, fast, SEO-optimized websites that help businesses grow online.">
+
+  <title>Web Design Agency That Drives Growth | Klosion Designs</title>
+  <link rel="canonical" href="https://klosiondesigns.com">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Klosion Designs",
+    "url": "https://klosiondesigns.com",
+    "description": "Web design agency specializing in beautiful, SEO-optimized, fast-loading websites that drive business growth.",
+    "serviceType": ["Web Design", "Web Development", "SEO Optimization", "Performance Optimization"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "hello@klosiondesigns.com",
+      "contactType": "customer service"
+    }
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===========================
+       CSS Custom Properties
+    =========================== */
+    :root {
+      --bg:              #FAF8F4;
+      --surface:         #F0EBE2;
+      --dark:            #1A1612;
+      --dark-surface:    #231F1B;
+      --accent:          #C8A96E;
+      --accent-dark:     #A8894E;
+      --text:            #1A1612;
+      --text-muted:      #6B6560;
+      --text-on-dark:    #FAF8F4;
+      --muted-on-dark:   #9A9590;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Syne', system-ui, sans-serif;
+
+      --max-w:        1280px;
+      --nav-h:        72px;
+      --section-pad:  clamp(4rem, 8vw, 7rem);
+      --gutter:       clamp(1.25rem, 5vw, 2rem);
+      --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ===========================
+       Reset
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font-body); cursor: pointer; border: none; background: none; }
+
+    /* ===========================
+       Skip Link
+    =========================== */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--accent);
+      color: var(--dark);
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      z-index: 200;
+      border-radius: 0 0 2px 2px;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ===========================
+       Shared Utilities
+    =========================== */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 1.5rem;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dark);
+      background: var(--accent);
+      padding: 0.9rem 1.75rem;
+      border-radius: 2px;
+      min-height: 44px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200, 169, 110, 0.28);
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      border: 1px solid rgba(26, 22, 18, 0.22);
+      padding: 0.9rem 1.75rem;
+      border-radius: 2px;
+      min-height: 44px;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--text);
+      background: rgba(26, 22, 18, 0.04);
+      transform: translateY(-2px);
+    }
+    .btn-ghost:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ===========================
+       Navigation
+    =========================== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .nav.scrolled {
+      border-color: rgba(26, 22, 18, 0.09);
+      box-shadow: 0 2px 20px rgba(26, 22, 18, 0.05);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav__logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1;
+    }
+    .nav__logo span { color: var(--accent); }
+
+    .nav__links {
+      display: none;
+      list-style: none;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .nav__links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-out);
+    }
+    .nav__links a:hover { color: var(--text); }
+    .nav__links a:hover::after { width: 100%; }
+
+    .nav__cta {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      background: var(--accent);
+      padding: 0.6rem 1.2rem;
+      border-radius: 2px;
+      min-height: 44px;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    .nav__cta:hover { background: var(--accent-dark); }
+
+    /* Hamburger */
+    .nav__hamburger {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 44px; height: 44px;
+      cursor: pointer;
+    }
+    .nav__hamburger span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--text);
+      transition: transform 0.3s var(--ease-out), opacity 0.3s;
+      transform-origin: center;
+    }
+    .nav__hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav__hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav__hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .nav__drawer {
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0; bottom: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-0.75rem);
+      transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+      z-index: 99;
+    }
+    .nav__drawer.open {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+    .nav__drawer a {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 7vw, 2.75rem);
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      transition: color 0.2s;
+    }
+    .nav__drawer a:hover { color: var(--accent); }
+    .nav__drawer .drawer-cta {
+      font-family: var(--font-body) !important;
+      font-size: 0.85rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.1em !important;
+      text-transform: uppercase;
+      color: var(--dark) !important;
+      background: var(--accent);
+      padding: 0.875rem 2rem;
+      border-radius: 2px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .nav__drawer .drawer-cta:hover { color: var(--dark) !important; background: var(--accent-dark); }
+
+    /* ===========================
+       Hero
+    =========================== */
+    .hero {
+      min-height: 100svh;
+      padding-top: var(--nav-h);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      padding-block: clamp(3rem, 8vw, 5rem);
+      position: relative;
+      z-index: 1;
+    }
+    .hero__label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero__label-line {
+      width: 2rem; height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .hero__label-text {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .hero__heading {
+      font-family: var(--font-display);
+      font-size: clamp(3.25rem, 9vw, 8.5rem);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 1.75rem;
+      max-width: 860px;
+    }
+    .hero__heading em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero__sub {
+      font-size: clamp(1rem, 1.8vw, 1.125rem);
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* Hero decorative */
+    .hero__deco {
+      position: absolute;
+      right: -8%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(260px, 44vw, 580px);
+      height: clamp(260px, 44vw, 580px);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    /* Scroll indicator */
+    .hero__scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .hero__scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--accent));
+      animation: pulseDown 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseDown {
+      0%, 100% { transform: scaleY(1); opacity: 0.5; }
+      50% { transform: scaleY(1.2); opacity: 1; }
+    }
+
+    /* ===========================
+       Stats
+    =========================== */
+    .stats {
+      background: var(--dark);
+      padding-block: clamp(3rem, 6vw, 4.5rem);
+    }
+    .stats__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      text-align: center;
+    }
+    .stat__number {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 7vw, 5rem);
+      font-weight: 600;
+      color: var(--text-on-dark);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+    }
+    .stat__number .accent { color: var(--accent); }
+    .stat__label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted-on-dark);
+    }
+    .stat__divider {
+      display: none;
+      width: 1px;
+      height: 56px;
+      background: rgba(250, 248, 244, 0.1);
+      flex-shrink: 0;
+    }
+
+    /* ===========================
+       Services
+    =========================== */
+    .services {
+      padding-block: var(--section-pad);
+    }
+    .services__head {
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .services__heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      max-width: 600px;
+    }
+    .services__heading em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .services__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: rgba(26, 22, 18, 0.08);
+      border: 1px solid rgba(26, 22, 18, 0.08);
+    }
+    .service-card {
+      background: var(--bg);
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--accent);
+      transition: height 0.4s var(--ease-out);
+    }
+    .service-card:hover { background: var(--surface); }
+    .service-card:hover::before { height: 100%; }
+    .service-card__num {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .service-card__icon {
+      width: 44px; height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(200, 169, 110, 0.35);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+    }
+    .service-card__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+    .service-card__desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ===========================
+       Portfolio / Work
+    =========================== */
+    .work {
+      padding-block: var(--section-pad);
+      background: var(--surface);
+    }
+    .work__head {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .work__heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+    .work__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--bg);
+    }
+    .project-card__thumb {
+      width: 100%;
+      height: clamp(180px, 30vw, 260px);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card__thumb-bg {
+      width: 100%; height: 100%;
+      transition: transform 0.55s var(--ease-out);
+    }
+    .project-card:hover .project-card__thumb-bg { transform: scale(1.05); }
+    .project-card__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 22, 18, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .project-card:hover .project-card__overlay { opacity: 1; }
+    .project-card__view {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-on-dark);
+      border: 1px solid rgba(250, 248, 244, 0.35);
+      padding: 0.6rem 1.2rem;
+      border-radius: 2px;
+      min-height: 44px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .project-card__view:hover { border-color: var(--accent); color: var(--accent); }
+    .project-card__view:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .project-card__body { padding: 1.5rem; }
+    .project-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+    .tag {
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: rgba(26, 22, 18, 0.06);
+      padding: 0.25rem 0.55rem;
+      border-radius: 2px;
+    }
+    .project-card__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.4rem;
+    }
+    .project-card__desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Gradient placeholders */
+    .grad-1 { background: linear-gradient(135deg, #F9DDD4 0%, #EDB49E 50%, #D48C7A 100%); }
+    .grad-2 { background: linear-gradient(135deg, #D4DCEB 0%, #A2B5CE 50%, #6C8BAE 100%); }
+    .grad-3 { background: linear-gradient(135deg, #CDE0C8 0%, #A3C29A 50%, #6E9E6E 100%); }
+    .grad-4 { background: linear-gradient(135deg, #EDE0CC 0%, #D8C49A 50%, #BEA06A 100%); }
+
+    /* ===========================
+       About
+    =========================== */
+    .about {
+      padding-block: var(--section-pad);
+    }
+    .about__inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(3rem, 7vw, 5rem);
+      align-items: center;
+    }
+    .about__heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.25rem;
+    }
+    .about__heading em { font-style: italic; color: var(--accent); }
+    .about__body {
+      font-size: clamp(0.925rem, 1.5vw, 1.05rem);
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+    .about__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      margin-top: 0.5rem;
+    }
+    .about__list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .about__list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 18px; height: 1px;
+      background: var(--accent);
+      margin-top: 0.6em;
+    }
+    .about__visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===========================
+       Testimonials
+    =========================== */
+    .testimonials {
+      padding-block: var(--section-pad);
+      background: var(--surface);
+    }
+    .testimonials__head {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .testimonials__heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    /* CSS-only switcher */
+    .t-switcher {
+      max-width: 700px;
+      margin-inline: auto;
+    }
+    .t-switcher input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .t-cards { position: relative; }
+    .t-card {
+      display: none;
+      text-align: center;
+      padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 4vw, 3rem);
+      background: var(--bg);
+      border-radius: 2px;
+    }
+    .t-stars {
+      display: flex;
+      justify-content: center;
+      gap: 0.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .t-star { color: var(--accent); font-size: 1rem; }
+    .t-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 1.75rem;
+    }
+    .t-author {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .t-company {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    #t1:checked ~ .t-cards .t-card:nth-child(1),
+    #t2:checked ~ .t-cards .t-card:nth-child(2),
+    #t3:checked ~ .t-cards .t-card:nth-child(3) { display: block; }
+
+    .t-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+    .t-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(26, 22, 18, 0.15);
+      cursor: pointer;
+      display: block;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .t-dot:hover { background: rgba(26, 22, 18, 0.3); }
+    #t1:checked ~ .t-dots label[for="t1"],
+    #t2:checked ~ .t-dots label[for="t2"],
+    #t3:checked ~ .t-dots label[for="t3"] {
+      background: var(--accent);
+      transform: scale(1.3);
+    }
+
+    /* ===========================
+       Contact
+    =========================== */
+    .contact {
+      padding-block: var(--section-pad);
+    }
+    .contact__inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(3rem, 7vw, 5rem);
+    }
+    .contact__heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+    }
+    .contact__heading em { font-style: italic; color: var(--accent); }
+    .contact__sub {
+      font-size: clamp(0.925rem, 1.5vw, 1rem);
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .contact__info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact__info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    .contact__info-icon {
+      width: 36px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(200, 169, 110, 0.3);
+      border-radius: 2px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Form */
+    .form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form__group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form__label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .form__input, .form__textarea {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid rgba(26, 22, 18, 0.12);
+      border-radius: 2px;
+      padding: 0.875rem 1rem;
+      width: 100%;
+      outline: none;
+      min-height: 44px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form__input::placeholder, .form__textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.55;
+    }
+    .form__input:focus, .form__textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 169, 110, 0.14);
+    }
+    .form__textarea { resize: vertical; min-height: 140px; }
+    .form__row { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+
+    /* ===========================
+       Footer
+    =========================== */
+    .footer {
+      background: var(--dark);
+      padding-block: clamp(3rem, 6vw, 5rem);
+    }
+    .footer__top {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(250, 248, 244, 0.08);
+      margin-bottom: 2rem;
+    }
+    .footer__logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-on-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .footer__logo span { color: var(--accent); }
+    .footer__tagline {
+      font-size: 0.875rem;
+      color: var(--muted-on-dark);
+      line-height: 1.65;
+      max-width: 280px;
+    }
+    .footer__nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .footer__nav-col h3 {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-on-dark);
+      margin-bottom: 0.875rem;
+    }
+    .footer__nav-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer__nav-col a {
+      font-size: 0.875rem;
+      color: var(--muted-on-dark);
+      transition: color 0.2s;
+    }
+    .footer__nav-col a:hover { color: var(--accent); }
+    .footer__bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+    .footer__copy { font-size: 0.8rem; color: var(--muted-on-dark); }
+    .footer__social { display: flex; gap: 0.75rem; }
+    .footer__social a {
+      width: 40px; height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(250, 248, 244, 0.1);
+      border-radius: 2px;
+      color: var(--muted-on-dark);
+      min-height: 44px; min-width: 44px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .footer__social a:hover { color: var(--accent); border-color: var(--accent); }
+    .footer__social a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .footer__legal { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer__legal a {
+      font-size: 0.75rem;
+      color: var(--muted-on-dark);
+      transition: color 0.2s;
+    }
+    .footer__legal a:hover { color: var(--accent); }
+
+    /* ===========================
+       Scroll Reveal
+    =========================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
+    .reveal-d3 { transition-delay: 0.24s; }
+    .reveal-d4 { transition-delay: 0.32s; }
+
+    /* Hero animates on load */
+    .hero__label  { animation: fadeUp 0.8s var(--ease-out) 0.1s both; }
+    .hero__heading { animation: fadeUp 0.9s var(--ease-out) 0.22s both; }
+    .hero__sub     { animation: fadeUp 0.8s var(--ease-out) 0.38s both; }
+    .hero__actions { animation: fadeUp 0.8s var(--ease-out) 0.52s both; }
+    .hero__deco    { animation: fadeIn 1.2s var(--ease-out) 0.3s both; }
+    .hero__scroll  { animation: fadeIn 1s var(--ease-out) 1s both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ===========================
+       Responsive ≥ 640px
+    =========================== */
+    @media (min-width: 640px) {
+      .stats__inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        text-align: left;
+      }
+      .stat { flex: 1; }
+      .stat__divider { display: block; }
+      .form__row { grid-template-columns: 1fr 1fr; }
+      .footer__nav { flex-direction: row; gap: 3rem; }
+      .footer__bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* ===========================
+       Responsive ≥ 768px
+    =========================== */
+    @media (min-width: 768px) {
+      .nav__links { display: flex; }
+      .nav__cta { display: flex; }
+      .nav__hamburger { display: none; }
+      .services__grid { grid-template-columns: 1fr 1fr; }
+      .work__grid { grid-template-columns: 1fr 1fr; }
+      .footer__top {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+    }
+
+    /* ===========================
+       Responsive ≥ 1024px
+    =========================== */
+    @media (min-width: 1024px) {
+      .about__inner { grid-template-columns: 1fr 1fr; }
+      .contact__inner { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+
+    /* ===========================
+       Reduced Motion
+    =========================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ===========================
+       Focus styles
+    =========================== */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip to content -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ========================
+       Navigation
+  ========================= -->
+  <header class="nav" id="nav" role="banner">
+    <div class="container">
+      <div class="nav__inner">
+
+        <a href="#" class="nav__logo" aria-label="Klosion Designs — home">
+          Klosion<span>.</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="nav__links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <a href="#contact" class="nav__cta">Get a Free Audit</a>
+
+        <button
+          class="nav__hamburger"
+          id="hamburger"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="nav__drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <a href="#work" class="drawer-link">Work</a>
+    <a href="#services" class="drawer-link">Services</a>
+    <a href="#about" class="drawer-link">About</a>
+    <a href="#contact" class="drawer-link">Contact</a>
+    <a href="#contact" class="drawer-link drawer-cta">Get a Free Audit</a>
+  </div>
+
+  <main id="main">
+
+    <!-- ========================
+         Hero
+    ========================= -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero__inner">
+
+          <div class="hero__label" aria-hidden="true">
+            <span class="hero__label-line"></span>
+            <span class="hero__label-text">Website Design Agency</span>
+          </div>
+
+          <h1 class="hero__heading" id="hero-heading">
+            We Design<br>
+            Websites That<br>
+            <em>Drive Growth.</em>
+          </h1>
+
+          <p class="hero__sub">
+            Beautiful, fast, and SEO-optimized websites that turn visitors into customers.
+            We craft digital experiences that make your business impossible to ignore.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#work" class="btn-primary">
+              See Our Work
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn-ghost">Get a Free Audit</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Decorative SVG -->
+      <div class="hero__deco" aria-hidden="true">
+        <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="250" cy="250" r="230" stroke="#C8A96E" stroke-width="0.8"/>
+          <circle cx="250" cy="250" r="170" stroke="#C8A96E" stroke-width="0.8" opacity="0.7"/>
+          <circle cx="250" cy="250" r="110" stroke="#C8A96E" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="250" cy="250" r="50"  stroke="#C8A96E" stroke-width="0.8" opacity="0.3"/>
+          <circle cx="250" cy="250" r="8" fill="#C8A96E" opacity="0.6"/>
+          <line x1="20"  y1="250" x2="480" y2="250" stroke="#C8A96E" stroke-width="0.5" opacity="0.3"/>
+          <line x1="250" y1="20"  x2="250" y2="480" stroke="#C8A96E" stroke-width="0.5" opacity="0.3"/>
+          <line x1="87"  y1="87"  x2="413" y2="413" stroke="#C8A96E" stroke-width="0.4" opacity="0.2"/>
+          <line x1="413" y1="87"  x2="87"  y2="413" stroke="#C8A96E" stroke-width="0.4" opacity="0.2"/>
+          <path d="M250 20L480 250L250 480L20 250Z" stroke="#C8A96E" stroke-width="0.5" opacity="0.15"/>
+          <circle cx="136" cy="136" r="5" fill="#C8A96E" opacity="0.45"/>
+          <circle cx="364" cy="136" r="5" fill="#C8A96E" opacity="0.45"/>
+          <circle cx="136" cy="364" r="5" fill="#C8A96E" opacity="0.45"/>
+          <circle cx="364" cy="364" r="5" fill="#C8A96E" opacity="0.45"/>
+        </svg>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="hero__scroll" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ========================
+         Stats
+    ========================= -->
+    <section class="stats" aria-label="Agency at a glance">
+      <div class="container">
+        <div class="stats__inner">
+
+          <div class="stat reveal">
+            <div class="stat__number">
+              <span class="count" data-target="120">0</span><span class="accent">+</span>
+            </div>
+            <div class="stat__label">Projects Delivered</div>
+          </div>
+
+          <div class="stat__divider" aria-hidden="true"></div>
+
+          <div class="stat reveal reveal-d1">
+            <div class="stat__number">
+              <span class="count" data-target="85">0</span><span class="accent">+</span>
+            </div>
+            <div class="stat__label">Happy Clients</div>
+          </div>
+
+          <div class="stat__divider" aria-hidden="true"></div>
+
+          <div class="stat reveal reveal-d2">
+            <div class="stat__number">
+              <span class="count" data-target="7">0</span><span class="accent">+</span>
+            </div>
+            <div class="stat__label">Years of Expertise</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         Services
+    ========================= -->
+    <section class="services" id="services" aria-labelledby="services-heading">
+      <div class="container">
+
+        <div class="services__head">
+          <div class="section-label reveal">What We Do</div>
+          <h2 class="services__heading reveal reveal-d1" id="services-heading">
+            Everything you need<br>to <em>win online.</em>
+          </h2>
+        </div>
+
+        <div class="services__grid">
+
+          <article class="service-card reveal">
+            <div class="service-card__num">01</div>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <rect x="1" y="3" width="20" height="14" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 19h8M11 17v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M5 9l3 2.5L5 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Web Design</h3>
+            <p class="service-card__desc">
+              Pixel-perfect interfaces that captivate from the first scroll. We blend aesthetics
+              with strategy — every design decision serves your conversion goals.
+            </p>
+          </article>
+
+          <article class="service-card reveal reveal-d1">
+            <div class="service-card__num">02</div>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <polyline points="6 8 2 11 6 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="16 8 20 11 16 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="14" y1="5" x2="8" y2="17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Web Development</h3>
+            <p class="service-card__desc">
+              Clean, maintainable code on modern frameworks. We engineer websites that are
+              fast by default, secure by design, and built to scale with your business.
+            </p>
+          </article>
+
+          <article class="service-card reveal reveal-d2">
+            <div class="service-card__num">03</div>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M11 2C9 5.5 8 8.2 8 11s1 5.5 3 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M11 2C13 5.5 14 8.2 14 11s-1 5.5-3 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M2 11h18" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">SEO Optimization</h3>
+            <p class="service-card__desc">
+              Rank higher, get found, grow faster. Our SEO-first approach means your site is
+              structured from day one to climb search rankings and attract the right traffic.
+            </p>
+          </article>
+
+          <article class="service-card reveal reveal-d3">
+            <div class="service-card__num">04</div>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M13 2L3 13h8l-2 7 10-11h-8l2-7z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Speed &amp; Performance</h3>
+            <p class="service-card__desc">
+              Every millisecond matters. We obsess over Core Web Vitals and load times —
+              because a fast website keeps visitors engaged and Google happy.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         Portfolio / Work
+    ========================= -->
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <div class="container">
+
+        <div class="work__head">
+          <div class="section-label reveal">Our Work</div>
+          <h2 class="work__heading reveal reveal-d1" id="work-heading">
+            Results-driven design<br>in action.
+          </h2>
+        </div>
+
+        <div class="work__grid">
+
+          <article class="project-card reveal">
+            <div class="project-card__thumb">
+              <div class="project-card__thumb-bg grad-1" role="img" aria-label="Luma Skincare — luxury e-commerce website in warm rose tones"></div>
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__view" aria-label="View Luma Skincare case study">
+                  View Project
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__tags">
+                <span class="tag">E-commerce</span>
+                <span class="tag">Beauty</span>
+                <span class="tag">Shopify</span>
+              </div>
+              <h3 class="project-card__title">Luma Skincare</h3>
+              <p class="project-card__desc">A luxury e-commerce experience that increased conversions by 42% through refined UX and strategic product presentation.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal reveal-d1">
+            <div class="project-card__thumb">
+              <div class="project-card__thumb-bg grad-2" role="img" aria-label="Atlas Finance — professional financial services website in blue tones"></div>
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__view" aria-label="View Atlas Finance case study">
+                  View Project
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__tags">
+                <span class="tag">Finance</span>
+                <span class="tag">SaaS</span>
+                <span class="tag">React</span>
+              </div>
+              <h3 class="project-card__title">Atlas Finance</h3>
+              <p class="project-card__desc">A trust-building financial platform with an optimized lead funnel that tripled qualified inquiries within 3 months of launch.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal reveal-d2">
+            <div class="project-card__thumb">
+              <div class="project-card__thumb-bg grad-3" role="img" aria-label="Verde Restaurant — hospitality website in natural green tones"></div>
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__view" aria-label="View Verde Restaurant case study">
+                  View Project
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__tags">
+                <span class="tag">Hospitality</span>
+                <span class="tag">Restaurant</span>
+                <span class="tag">Astro</span>
+              </div>
+              <h3 class="project-card__title">Verde Restaurant</h3>
+              <p class="project-card__desc">A farm-to-table dining experience brought online. Reservations grew 68% in the first month following launch.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal reveal-d3">
+            <div class="project-card__thumb">
+              <div class="project-card__thumb-bg grad-4" role="img" aria-label="Nexus Tech — B2B SaaS marketing website in warm amber tones"></div>
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__view" aria-label="View Nexus Tech case study">
+                  View Project
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__tags">
+                <span class="tag">Technology</span>
+                <span class="tag">SaaS</span>
+                <span class="tag">Next.js</span>
+              </div>
+              <h3 class="project-card__title">Nexus Tech</h3>
+              <p class="project-card__desc">A B2B SaaS marketing site rebuilt for speed and clarity. Demo requests increased 55% within 60 days of going live.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         About
+    ========================= -->
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about__inner">
+
+          <div>
+            <div class="section-label reveal">Our Story</div>
+            <h2 class="about__heading reveal reveal-d1" id="about-heading">
+              Design built for<br><em>real outcomes.</em>
+            </h2>
+            <p class="about__body reveal reveal-d2">
+              Klosion Designs was born from a simple belief: your website should work as hard
+              as you do. We partner with ambitious businesses to create digital presences that
+              don't just look good — they generate real, measurable growth.
+            </p>
+            <p class="about__body reveal reveal-d2">
+              Every project starts with your goals. We study your market, understand your
+              audience, and design experiences that guide visitors toward becoming customers.
+            </p>
+            <ul class="about__list reveal reveal-d3" aria-label="What sets us apart">
+              <li>Strategy-first — every design decision serves a purpose</li>
+              <li>Deep SEO integration from day one</li>
+              <li>Performance-optimized for every device</li>
+              <li>Ongoing partnership beyond launch day</li>
+              <li>Transparent process, no surprises</li>
+            </ul>
+          </div>
+
+          <div class="about__visual reveal reveal-d2" aria-hidden="true">
+            <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:min(100%,400px);height:auto">
+              <!-- Grid -->
+              <rect x="40" y="40" width="340" height="340" stroke="#E4DDD3" stroke-width="1"/>
+              <line x1="40" y1="173" x2="380" y2="173" stroke="#E4DDD3" stroke-width="0.75"/>
+              <line x1="40" y1="247" x2="380" y2="247" stroke="#E4DDD3" stroke-width="0.75"/>
+              <line x1="173" y1="40" x2="173" y2="380" stroke="#E4DDD3" stroke-width="0.75"/>
+              <line x1="247" y1="40" x2="247" y2="380" stroke="#E4DDD3" stroke-width="0.75"/>
+              <!-- Background blocks -->
+              <rect x="60" y="60" width="130" height="190" fill="#EDE5DA" stroke="#D5C9B8" stroke-width="1"/>
+              <rect x="210" y="160" width="150" height="90" fill="#C8A96E" opacity="0.18" stroke="#C8A96E" stroke-width="1"/>
+              <!-- Bar chart -->
+              <rect x="78"  y="195" width="22" height="35"  fill="#C8A96E" opacity="0.45"/>
+              <rect x="110" y="173" width="22" height="57"  fill="#C8A96E" opacity="0.65"/>
+              <rect x="142" y="153" width="22" height="77"  fill="#C8A96E"/>
+              <!-- Trend line -->
+              <polyline points="78,215 200,165 300,115 362,85" stroke="#1A1612" stroke-width="1.5" fill="none" stroke-dasharray="4 3" opacity="0.35"/>
+              <circle cx="362" cy="85" r="5" fill="#C8A96E"/>
+              <!-- Corner marks -->
+              <path d="M40 40L60 40L60 60"   stroke="#C8A96E" stroke-width="1.5" fill="none"/>
+              <path d="M380 40L360 40L360 60" stroke="#C8A96E" stroke-width="1.5" fill="none"/>
+              <path d="M40 380L60 380L60 360" stroke="#C8A96E" stroke-width="1.5" fill="none"/>
+              <path d="M380 380L360 380L360 360" stroke="#C8A96E" stroke-width="1.5" fill="none"/>
+              <!-- Labels -->
+              <text x="95" y="248" font-size="7" fill="#9A9080" font-family="sans-serif" text-anchor="middle">Q1</text>
+              <text x="121" y="248" font-size="7" fill="#9A9080" font-family="sans-serif" text-anchor="middle">Q2</text>
+              <text x="153" y="248" font-size="7" fill="#9A9080" font-family="sans-serif" text-anchor="middle">Q3</text>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         Testimonials
+    ========================= -->
+    <section class="testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+
+        <div class="testimonials__head">
+          <div class="section-label reveal" style="justify-content:center">Client Stories</div>
+          <h2 class="testimonials__heading reveal reveal-d1" id="testimonials-heading">
+            What our clients say.
+          </h2>
+        </div>
+
+        <div class="t-switcher reveal reveal-d2">
+
+          <input type="radio" name="testimonial" id="t1" checked>
+          <input type="radio" name="testimonial" id="t2">
+          <input type="radio" name="testimonial" id="t3">
+
+          <div class="t-cards" role="region" aria-live="polite" aria-label="Client testimonials">
+
+            <div class="t-card">
+              <div class="t-stars" aria-label="5 out of 5 stars">
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+              </div>
+              <blockquote class="t-quote">
+                "Klosion didn't just build us a website — they built us a growth machine.
+                Our online sales doubled within two months of launch. Worth every penny."
+              </blockquote>
+              <div class="t-author">Sarah Chen</div>
+              <div class="t-company">CEO, Luma Skincare</div>
+            </div>
+
+            <div class="t-card">
+              <div class="t-stars" aria-label="5 out of 5 stars">
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+              </div>
+              <blockquote class="t-quote">
+                "The attention to detail is extraordinary. Our site went from a 3.2s load time
+                to under 1 second. We now rank on page one for our most competitive keywords."
+              </blockquote>
+              <div class="t-author">James Wright</div>
+              <div class="t-company">CMO, Atlas Finance</div>
+            </div>
+
+            <div class="t-card">
+              <div class="t-stars" aria-label="5 out of 5 stars">
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+                <span class="t-star" aria-hidden="true">★</span>
+              </div>
+              <blockquote class="t-quote">
+                "Working with Klosion was effortless. They understood our brand immediately
+                and translated it into a website that truly represents who we are. Stunning work."
+              </blockquote>
+              <div class="t-author">Maya Torres</div>
+              <div class="t-company">Owner, Verde Restaurant</div>
+            </div>
+
+          </div>
+
+          <div class="t-dots" role="group" aria-label="Switch testimonial">
+            <label for="t1" class="t-dot" aria-label="Show testimonial from Sarah Chen"></label>
+            <label for="t2" class="t-dot" aria-label="Show testimonial from James Wright"></label>
+            <label for="t3" class="t-dot" aria-label="Show testimonial from Maya Torres"></label>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         Contact
+    ========================= -->
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact__inner">
+
+          <!-- Left: Info -->
+          <div>
+            <div class="section-label reveal">Get In Touch</div>
+            <h2 class="contact__heading reveal reveal-d1" id="contact-heading">
+              Let's build something<br><em>remarkable.</em>
+            </h2>
+            <p class="contact__sub reveal reveal-d2">
+              Ready to grow your business online? Tell us about your project and we'll
+              get back to you within 24 hours — along with a free website audit.
+            </p>
+
+            <div class="contact__info reveal reveal-d3">
+              <div class="contact__info-item">
+                <div class="contact__info-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M14.5 1.5l-6 6m0 0L2 1.5M8.5 7.5l6 6M8.5 7.5l-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    <rect x="1" y="1" width="14" height="14" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+                  </svg>
+                </div>
+                <span>hello@klosiondesigns.com</span>
+              </div>
+              <div class="contact__info-item">
+                <div class="contact__info-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="6.5" r="3" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M8 14S2 10 2 6.5a6 6 0 0 1 12 0C14 10 8 14 8 14z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span>Available worldwide — remote first</span>
+              </div>
+              <div class="contact__info-item">
+                <div class="contact__info-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M8 4.5V8l2.5 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span>Response within 24 hours</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Form -->
+          <div class="reveal reveal-d2">
+            <form class="form" id="contact-form" novalidate aria-label="Contact form">
+
+              <div class="form__row">
+                <div class="form__group">
+                  <label class="form__label" for="f-name">Your Name</label>
+                  <input type="text" class="form__input" id="f-name" name="name"
+                    placeholder="Jane Smith" autocomplete="name" required>
+                </div>
+                <div class="form__group">
+                  <label class="form__label" for="f-email">Email Address</label>
+                  <input type="email" class="form__input" id="f-email" name="email"
+                    placeholder="jane@company.com" autocomplete="email" required>
+                </div>
+              </div>
+
+              <div class="form__group">
+                <label class="form__label" for="f-website">Current Website <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+                <input type="url" class="form__input" id="f-website" name="website"
+                  placeholder="https://yoursite.com" autocomplete="url">
+              </div>
+
+              <div class="form__group">
+                <label class="form__label" for="f-message">Tell Us About Your Project</label>
+                <textarea class="form__textarea" id="f-message" name="message"
+                  placeholder="What are your goals? What's the scope? Any requirements?" required></textarea>
+              </div>
+
+              <div>
+                <button type="submit" class="btn-primary" id="submit-btn">
+                  Send Message
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================
+       Footer
+  ========================= -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer__top">
+        <div>
+          <div class="footer__logo">Klosion<span>.</span></div>
+          <p class="footer__tagline">
+            Beautiful, fast, SEO-optimized websites that help ambitious businesses grow online.
+          </p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <div class="footer__nav-col">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="#services">Web Design</a></li>
+              <li><a href="#services">Web Development</a></li>
+              <li><a href="#services">SEO Optimization</a></li>
+              <li><a href="#services">Performance</a></li>
+            </ul>
+          </div>
+          <div class="footer__nav-col">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="#work">Our Work</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#testimonials">Testimonials</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2025 Klosion Designs. All rights reserved.</p>
+
+        <div class="footer__social" aria-label="Social media">
+          <a href="#" aria-label="Follow Klosion Designs on X (Twitter)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Connect with Klosion Designs on LinkedIn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Follow Klosion Designs on Instagram">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+            </svg>
+          </a>
+        </div>
+
+        <nav class="footer__legal" aria-label="Legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+  <script defer>
+    // ===========================
+    // Nav: scroll state
+    // ===========================
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // ===========================
+    // Hamburger / mobile drawer
+    // ===========================
+    const hamburger = document.getElementById('hamburger');
+    const drawer    = document.getElementById('mobile-drawer');
+    const drawerLinks = drawer.querySelectorAll('a');
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', 'Close navigation menu');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open navigation menu');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+    });
+    drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        closeDrawer();
+        hamburger.focus();
+      }
+    });
+
+    // ===========================
+    // Scroll reveal
+    // ===========================
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => revealObs.observe(el));
+
+    // ===========================
+    // Stats count-up
+    // ===========================
+    const counters = document.querySelectorAll('.count');
+    const countObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el     = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const dur    = 1800;
+        const start  = performance.now();
+        function tick(now) {
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(eased * target);
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target;
+        }
+        requestAnimationFrame(tick);
+        countObs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => countObs.observe(el));
+
+    // ===========================
+    // Contact form validation
+    // ===========================
+    const form      = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name    = form.querySelector('#f-name').value.trim();
+      const email   = form.querySelector('#f-email').value.trim();
+      const message = form.querySelector('#f-message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please fill in your name, email, and message.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      // Simulate success (replace with your form handler / API call)
+      const originalHTML = submitBtn.innerHTML;
+      submitBtn.textContent = 'Message Sent ✓';
+      submitBtn.style.background = '#5A9E6F';
+      submitBtn.disabled = true;
+      form.reset();
+
+      setTimeout(() => {
+        submitBtn.innerHTML  = originalHTML;
+        submitBtn.style.background = '';
+        submitBtn.disabled = false;
+      }, 3500);
+    });
+  </script>
+
+</body>
+</html>
