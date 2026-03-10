@@ -25,8 +25,8 @@
           "filename": "independent-contractor-agreement.pdf",
           "description": "Sets out the terms of engagement for freelancers and independent contractors.",
           "dateAdded": "2025-02-20",
-          "hasHtmlVersion": false,
-          "htmlSlug": null
+          "hasHtmlVersion": true,
+          "htmlSlug": "independent-contractor-agreement"
         }
       ]
     },

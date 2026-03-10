@@ -15,17 +15,23 @@ const featuredDocs = allDocs
 ---
 
 <BaseLayout
-  title="[Site Name]"
-  description="Browse and download contracts, guides, forms, and resources from [Site Name]. All documents available as PDF downloads or readable online."
+  title="Gainsville"
+  description="Browse and download contracts, guides, forms, and resources from Gainsville. All documents available as PDF downloads or readable online."
   canonicalPath="/"
 >
+  <!-- ========== PLACEHOLDER NOTICE ========== -->
+  <div class="placeholder-notice" role="note">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span><strong>"Gainsville"</strong> is a placeholder name for now — we'll update this to your final brand name before launch.</span>
+  </div>
+
   <!-- ========== HERO ========== -->
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-content">
         <p class="hero-eyebrow animate-fade-up animate-delay-1">Welcome</p>
         <h1 class="hero-heading animate-fade-up animate-delay-2">
-          [Site Name]<br />
+          Gainsville<br />
           <em>Document Library</em>
         </h1>
         <p class="hero-subtext animate-fade-up animate-delay-3">
@@ -74,19 +80,20 @@ const featuredDocs = allDocs
         </div>
 
         <p>
-          [Site Name] is a resource library maintained by <strong>[Your Name / Organization]</strong>.
-          We believe that access to well-drafted legal and operational documents shouldn't
-          require an expensive attorney or a subscription to a document service.
+          Your document library will give your clients and team instant access to
+          professionally drafted contracts, guides, and forms — all in one place,
+          without the need for an expensive attorney or a third-party subscription.
         </p>
         <p>
-          Every document in this library has been thoughtfully prepared and is available
-          free of charge. You'll find standard contracts, internal guides, and commonly
-          needed forms — all organized by category for easy browsing.
+          Every document can be browsed by category, viewed directly in the browser,
+          or downloaded as a PDF. You'll be able to add, update, and organize your
+          documents as your needs evolve.
         </p>
         <p>
-          Documents are updated periodically to reflect current best practices. If you
-          spot an error or want to suggest a document we should add, don't hesitate to
-          reach out at <a href="mailto:contact@yourcompany.com">contact@yourcompany.com</a>.
+          When you're ready to go live, we'll swap in your final brand name, connect
+          your domain, and tailor any content to match your voice. In the meantime,
+          feel free to reach out at <a href="mailto:hello@gainsville.com">hello@gainsville.com</a> with
+          any questions or document requests.
         </p>
       </div>
 
@@ -149,6 +156,22 @@ const featuredDocs = allDocs
 </BaseLayout>
 
 <style>
+  /* ========== PLACEHOLDER NOTICE ========== */
+  .placeholder-notice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    background-color: var(--color-accent-light);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.625rem var(--content-padding);
+    font-size: 0.875rem;
+    color: var(--color-accent-hover);
+  }
+
+  .placeholder-notice svg {
+    flex-shrink: 0;
+  }
+
   /* ========== HERO ========== */
   .hero {
     position: relative;

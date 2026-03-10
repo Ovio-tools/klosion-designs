@@ -10,12 +10,12 @@ interface Props {
 
 const {
   title,
-  description = 'Browse and download documents, guides, and resources from [Site Name].',
+  description = 'Browse and download documents, guides, and resources from Gainsville.',
   canonicalPath = '',
 } = Astro.props;
 
-const siteName = '[Site Name]';
-const siteUrl = 'https://[your-domain].com'; // Replace with actual domain
+const siteName = 'Gainsville';
+const siteUrl = 'https://gainsville.com'; // Replace with actual domain
 const pageTitle = title === siteName ? siteName : `${title} | ${siteName}`;
 const canonicalUrl = `${siteUrl}${canonicalPath}`;
 ---
@@ -56,14 +56,14 @@ const canonicalUrl = `${siteUrl}${canonicalPath}`;
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "[Site Name]",
-      "url": "https://[your-domain].com",
-      "logo": "https://[your-domain].com/images/logo.png",
-      "description": "Browse and download documents, guides, and resources from [Site Name].",
+      "name": "Gainsville",
+      "url": "https://gainsville.com",
+      "logo": "https://gainsville.com/images/logo.png",
+      "description": "Browse and download documents, guides, and resources from Gainsville.",
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
-        "email": "[contact@yourcompany.com]"
+        "email": "hello@gainsville.com"
       }
     }
   </script>

@@ -43,22 +43,36 @@ const pdfPath = `/pdfs/${categorySlug}/${filename}`;
   </div>
 
   <div class="doc-card__actions">
-    <a
-      href={pdfPath}
-      class="btn btn-secondary btn-sm"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`View ${title} in browser`}
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-        <line x1="16" y1="13" x2="8" y2="13"/>
-        <line x1="16" y1="17" x2="8" y2="17"/>
-        <polyline points="10 9 9 9 8 9"/>
-      </svg>
-      View PDF
-    </a>
+    {hasHtmlVersion && htmlSlug ? (
+      <a
+        href={`/docs/${htmlSlug}`}
+        class="btn btn-secondary btn-sm"
+        aria-label={`View ${title} as a web page`}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        View Doc
+      </a>
+    ) : (
+      <a
+        href={pdfPath}
+        class="btn btn-secondary btn-sm"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`View ${title} in browser`}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        View PDF
+      </a>
+    )}
 
     <a
       href={pdfPath}
@@ -73,7 +87,6 @@ const pdfPath = `/pdfs/${categorySlug}/${filename}`;
       </svg>
       Download
     </a>
-
   </div>
 </article>
 
